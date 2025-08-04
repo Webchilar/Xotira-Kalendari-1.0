@@ -1,0 +1,279 @@
+/* style.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #1c92d2, #f2fcfe);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  padding: 40px 10px;
+  transition: background 0.5s ease;
+}
+
+body.dark {
+  background: #121212;
+  color: white;
+}
+
+.container {
+  background-color: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  max-width: 400px;
+  width: 100%;
+  transition: background 0.5s;
+}
+
+body.dark .container {
+  background-color: #1e1e1e;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.selector {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+  flex-wrap: wrap;
+}
+
+.selector select,
+#todayBtn, #toggleTheme {
+  padding: 5px 10px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  cursor: pointer;
+}
+
+#todayBtn {
+  
+  width: 50px;
+  height: 50px;
+  background: #fd6a6a;
+  color: white;
+}
+
+#toggleTheme {
+  width: 50px;
+  height: 50px;
+  background: #333;
+  color: white;
+}
+
+.weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: #e0f7fa;
+  text-align: center;
+  font-weight: bold;
+  border-radius: 10px;
+  padding: 10px 0;
+  color: #00796b;
+}
+
+body.dark .weekdays {
+  background: #333;
+  color: #90caf9;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  padding: 10px 0;
+}
+
+.calendar-days div {
+  height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  background: #f5f5f5;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+body.dark .calendar-days div {
+  background: #2a2a2a;
+  color: rgb(255, 255, 255);
+}
+
+.calendar-days div.today {
+  background: #1c92d2;
+  color: rgb(255, 255, 255);
+  font-weight: bold;
+}
+
+.calendar-days div.has-note {
+  background: #000000;
+  border: 1px solid #000000;
+}
+
+body.dark .calendar-days div.has-note {
+  background: #ffffff;
+  border: 1px solid #000000;
+}
+
+/* Modal fon (tashqi qora yarim shaffof qoplama) */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(30, 30, 30, 0.6);
+  backdrop-filter: blur(4px); /* orqa fonni biroz xiralashtiradi */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+/* Modal oynaning o‘zi */
+.modal-content {
+  background: linear-gradient(145deg, #f0f0f0, #ffffff);
+  color: #1a1a1a;
+  padding: 24px 28px;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+  width: 90%;
+  max-width: 400px;
+  animation: popIn 0.3s ease-in-out;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Kirish animatsiyasi */
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Sarlavha */
+.modal-content h2 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+/* Textarea maydon */
+#noteText {
+  width: 100%;
+  height: 100px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  background-color: #fff;
+  color: #333;
+  resize: vertical;
+  box-sizing: border-box;
+  margin-bottom: 18px;
+  outline: none;
+  transition: border 0.3s ease;
+}
+
+#noteText:focus {
+  border-color: #007bff;
+}
+
+/* Tugmalar qatori */
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+/* Har bir tugma */
+.modal-buttons button {
+  flex: 1;
+  padding: 10px 0;
+  border: none;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+/* Saqlash tugmasi */
+#saveNote {
+  background-color: #007bff;
+  color: white;
+}
+
+#saveNote:hover {
+  background-color: #006ae6;
+}
+
+/* Bekor qilish tugmasi */
+#closeModal {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+#closeModal:hover {
+  background-color: #d0d0d0;
+}
+
+/* Yashirin holat */
+.hidden {
+  display: none;
+}
+
+.calendar-header button {
+  background: #333;
+  border: none;
+  font-size: 30px;
+  color: 
+  white;
+  cursor: pointer;
+  padding: 5px 10px;  
+  border-radius: 5px;
+  
+}
+.calendar-controls{
+  width: 30%;
+  justify-self: center;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;  
+  margin-bottom: 20px;
+}
+#monthSelect, #yearSelect {
+  background: rgb(255, 255, 255);
+  border: 1px solid rgb(0, 0, 0);
+  color: #000000;
+  padding: 8px 12px;
+  font-size: 16px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  margin: 0 6px;
+  cursor: pointer;
+}
+
+#monthSelect:hover, #yearSelect:hover {
+  background: rgba(0, 0, 0, 0.815);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
